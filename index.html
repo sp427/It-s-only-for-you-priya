@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>sp ❤️ Priya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Fira+Code&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+  background:#0a0a0a;
+  font-family:'Rajdhani',sans-serif;
+  color:white;
+  margin:0;
+}
+.code{font-family:'Fira Code',monospace;}
+
+.card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 0 25px rgba(255,0,150,0.5);
+}
+
+/* Heart animation */
+@keyframes float {
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translateY(-80px) scale(1.4);opacity:0;}
+}
+.heart{
+  position:absolute;
+  animation:float 2s linear infinite;
+  color:#ff4ecd;
+}
+</style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+<!-- PAGE 1 -->
+<div id="page1" class="card rounded-2xl p-8 max-w-xl w-full text-center">
+
+  <p class="code text-green-400 text-left">&gt; start_love.exe</p>
+
+  <h1 class="text-4xl font-bold mt-4">
+    <span class="text-cyan-400">sp</span> ❤️ <span class="text-pink-400">Priya</span>
+  </h1>
+
+  <pre id="typing" class="code text-gray-300 text-left mt-6 min-h-[140px]"></pre>
+
+  <button id="nextBtn"
+    class="hidden mt-6 px-6 py-3 bg-pink-500 rounded-xl font-bold">
+    Continue 💖
+  </button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="card rounded-2xl p-8 max-w-xl w-full text-center hidden">
+  <h2 class="text-3xl font-bold text-cyan-400">Priya 💖</h2>
+  <p class="mt-4 text-xl">Will you be my forever?</p>
+
+  <button onclick="goCalculator()"
+    class="mt-6 px-8 py-3 bg-red-500 rounded-xl font-bold">
+    YES 💍
+  </button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="card rounded-2xl p-8 max-w-xl w-full text-center hidden relative">
+
+  <h2 class="text-2xl font-bold text-pink-400">
+    💖 Love Calculator 💖
+  </h2>
+
+  <p class="mt-4">sp ❤️ Priya</p>
+
+  <button onclick="calculateLove()"
+    class="mt-6 px-6 py-3 bg-purple-500 rounded-xl font-bold">
+    Calculate Love
+  </button>
+
+  <!-- LOADING -->
+  <div id="loading" class="hidden mt-6">
+    <p class="text-xl text-pink-300">Calculating Love<span id="dots">...</span></p>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hidden mt-6">
+    <h1 class="text-5xl font-bold text-green-400">199%</h1>
+    <p class="mt-2 text-pink-300">Infinite Love Detected 💞</p>
+
+    <button onclick="goFinal()"
+      class="mt-6 px-6 py-3 bg-cyan-500 rounded-xl font-bold">
+      Continue ❤️
+    </button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4"
+  class="hidden fixed inset-0 bg-black flex flex-col items-center justify-center text-center">
+
+  <h1 class="text-4xl md:text-6xl font-bold text-pink-500">
+    I LOVE YOU PRIYA ❤️
+  </h1>
+
+  <p class="mt-4 text-xl text-gray-300">
+    — forever yours, sp 💞
+  </p>
+</div>
+
+<script>
+/* Typing Effect */
+const text =
+`Hello Priya ❤️
+This is sp.
+
+I don’t know perfect words,
+but I know one thing…
+
+My heart chose you.
+Always.`;
+
+let i=0;
+const typingEl=document.getElementById("typing");
+const nextBtn=document.getElementById("nextBtn");
+
+function typeText(){
+  if(i<text.length){
+    typingEl.textContent+=text.charAt(i);
+    i++;
+    setTimeout(typeText,40);
+  }else{
+    nextBtn.classList.remove("hidden");
+    nextBtn.onclick=()=>{
+      page1.classList.add("hidden");
+      page2.classList.remove("hidden");
+    }
+  }
+}
+typeText();
+
+/* Navigation */
+function goCalculator(){
+  page2.classList.add("hidden");
+  page3.classList.remove("hidden");
+}
+
+/* LOVE CALCULATION with 5s animation */
+function calculateLove(){
+  document.getElementById("loading").classList.remove("hidden");
+  document.getElementById("result").classList.add("hidden");
+
+  let heartsInterval = setInterval(createHeart, 300);
+
+  setTimeout(()=>{
+    clearInterval(heartsInterval);
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+  },5000);
+}
+
+/* Floating Hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"%";
+  heart.style.bottom="0px";
+  page3.appendChild(heart);
+  setTimeout(()=>heart.remove(),2000);
+}
+
+/* Final Page */
+function goFinal(){
+  page3.classList.add("hidden");
+  page4.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
